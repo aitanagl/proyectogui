@@ -296,25 +296,43 @@ public class GUI extends JFrame {
     
     //TODO_implementar completo inicializarBotones
     //metodo que inicializa los botones que representan las butacas
-    private void inicializarBotones(){
-
-
-        // Ana, encargate de todo
-        //hola ana hola seba
+    private void inicializarBotones() {
 
 
         // Crear la matriz de botones
-        // Por cada boton de la matriz:
-            //crear el boton
-            //modificar el color a blanco para que se vean mejor los iconos
-            //setear el action command "i-j"
-            //establecer su oyente
-            //habilitar el boton
-            //setear el icono
-            //Agregar el boton al panel de butacas (panelButacas)
+        botones = new JButton[15][5];
+        for(int i=0 ; i<15 ; i++) {
+            for(int j=0 ; j<3 ; j++)
+                if(j!=3) {
+                    // Por cada boton de la matriz:
+                    //crear el boton
+                        botones[i][j] = new JButton(new ImageIcon("asiento.png"));
+
+                    //modificar el color a blanco para que se vean mejor los iconos
+                        botones[i][j].setBackground(new Color(255, 255, 255));
+
+                    //setear el action command "i-j"
+                        botones[i][j].setActionCommand(i+"-"+j);
+                        
+                    //establecer su oyente
+                        OyenteBotonCelda oyenteBotonCelda = new OyenteBotonCelda();
+                        botones[i][j].addActionListener(oyenteBotonCelda);
+
+                    //habilitar el boton
+
+                    //setear el icono
+                        botones[i][j].setIcon(new ImageIcon("asiento.png"));
+
+                    //Agregar el boton al panel de butacas (panelButacas)
+                        panelButacas.add(botones[i][j]);
+            }
+
+           
+        }
 
             //Tenga en cuenta que si el boton corresponde a la fila del pasillo (cant columnas/2),
             // se debe insertar un panel vacío (color blanco)
+        
     }
 
     //TODO_completar la implementación de  OyenteBotonCelda
