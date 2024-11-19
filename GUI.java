@@ -298,7 +298,9 @@ public class GUI extends JFrame {
     //metodo que inicializa los botones que representan las butacas
     private void inicializarBotones(){
 
-        //holaaa
+
+        // Ana, encargate de todo
+
 
         // Crear la matriz de botones
         // Por cada boton de la matriz:
