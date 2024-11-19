@@ -300,6 +300,7 @@ public class GUI extends JFrame {
 
 
         // Ana, encargate de todo
+        //hola ana hola seba
 
 
         // Crear la matriz de botones
