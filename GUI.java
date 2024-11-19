@@ -299,6 +299,7 @@ public class GUI extends JFrame {
     private void inicializarBotones(){
 
         // Ana, encargate de todo
+        //hola ana hola seba
 
         // Crear la matriz de botones
         // Por cada boton de la matriz:
