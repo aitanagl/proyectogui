@@ -106,11 +106,17 @@ public class GUI extends JFrame {
         
         //TODO_Declarar y crear el OyenteBotonConsultar
         botonConsultar = new MiBoton("Consultar");
+        OyenteBotonConsultar oyenteConsulta = new OyenteBotonConsultar();
+        botonConsultar.addActionListener(oyenteConsulta);
+
         //TODO_Registrar el oyente al botón
         botonConsultar.setEnabled(false); //inicialmente se encuentra deshabiliado
 
         //TODO_Declarar y crear el OyenteBotonReserva
         botonReservar = new MiBoton("Reservar");
+        OyenteBotonConsultar oyenteReserva = new OyenteBotonConsultar();
+        botonReservar.addActionListener(oyenteReserva);
+
         //TODO_Registrar el oyente al botón
         botonReservar.setEnabled(false); //inicialmente se encuentra deshabiliado
 
@@ -301,38 +307,38 @@ public class GUI extends JFrame {
 
         // Crear la matriz de botones
         botones = new JButton[15][5];
-        for(int i=0 ; i<15 ; i++) {
-            for(int j=0 ; j<3 ; j++)
-                if(j!=3) {
-                    // Por cada boton de la matriz:
-                    //crear el boton
-                        botones[i][j] = new JButton(new ImageIcon("asiento.png"));
+        for(int i=0 ; i<15 ; i++)
+            for(int j=0 ; j<5 ; j++) {
+                if (j != 2) {
+            // Por cada boton de la matriz:
+            //crear el boton
+                botones[i][j] = new JButton(new ImageIcon("asiento.png"));
 
-                    //modificar el color a blanco para que se vean mejor los iconos
-                        botones[i][j].setBackground(new Color(255, 255, 255));
+            //modificar el color a blanco para que se vean mejor los iconos
+                botones[i][j].setBackground(new Color(255, 255, 255));
 
-                    //setear el action command "i-j"
-                        botones[i][j].setActionCommand(i+"-"+j);
-                        
-                    //establecer su oyente
-                        OyenteBotonCelda oyenteBotonCelda = new OyenteBotonCelda();
-                        botones[i][j].addActionListener(oyenteBotonCelda);
+            //setear el action command "i-j"
+                botones[i][j].setActionCommand(i+"-"+j);
+                
+            //establecer su oyente
+                OyenteBotonCelda oyenteBotonCelda = new OyenteBotonCelda();
+                botones[i][j].addActionListener(oyenteBotonCelda);
 
-                    //habilitar el boton
+            //habilitar el boton
 
-                    //setear el icono
-                        botones[i][j].setIcon(new ImageIcon("asiento.png"));
-
-                    //Agregar el boton al panel de butacas (panelButacas)
-                        panelButacas.add(botones[i][j]);
+            //setear el icono
+                botones[i][j].setIcon(new ImageIcon("asiento.png"));
+           //Agregar el boton al panel de butacas (panelButacas)
+                panelButacas.add(botones[i][j]);
             }
-
-           
-        }
+            else {
+                panelButacas.add(new JLabel(""));
+            }
 
             //Tenga en cuenta que si el boton corresponde a la fila del pasillo (cant columnas/2),
             // se debe insertar un panel vacío (color blanco)
-        
+            
+        }
     }
 
     //TODO_completar la implementación de  OyenteBotonCelda
@@ -376,14 +382,39 @@ public class GUI extends JFrame {
         public void actionPerformed(ActionEvent e){
 
             //Deshabilito los botones de asientos para que el usuario no pueda seleccionarlos
+                deshabilitarBotones();
+
             //Deshabilito los botones Consultar y Reservar
+                botonReservar.setEnabled(false);
+                botonConsultar.setEnabled(false);
+
             // Leer el DNI ingresado
-            //Consulto en la lógica si hay vuelos con el DNI ingresado            
+                int dniIngresado = Integer.parseInt(InputDni.getText());
+
+            //Consulto en la lógica si hay vuelos con el DNI ingresado
             //si hay reserva con el dni ingresado, seteo los datos de la reserva en pantalla.
+            Reserva reserva = logica.obtenerVuelo().hayReservaConDni(dniIngresado);
+
+                if(reserva != null) {
                 // Actualizar el texto de los labels
+                    labelNombre.setText(reserva.obtenerNombre());
+                    labelApellido.setText(reserva.obtenerApellido());
+                    InputDni.setText(InputDni.getText());
+                    labelCodTicket.setText(reserva.obtenerCodTicket());
+                    labelUbicacion.setText(reserva.obtenerUbicacion());
+
                 //Visibilizo el panel con datos de reservas
+                    datosPanel.setVisible(true);
+
                 //Deshabilito los campos para que el usuario no pueda modificarlos
+                    /* labelNombre.
+                    labelApellido.
+                    InputDni.
+                    labelCodTicket.
+                    labelUbicacion. */
+
                 //Visibilizo los botones de Eliminar Reserva y Aceptar
+            }
             //sino
                 //muestro mensaje al usuario
                 //limpio el jTextField de dni
