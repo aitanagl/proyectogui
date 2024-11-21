@@ -355,7 +355,7 @@ public class GUI extends JFrame {
             // Obtengo número de fila del botón (i)
                 String[] indices =id.split("-");
                 int i = Integer.parseInt(indices[0]);
-            
+            //a
             // Obtengo número de columna del botón (j)
                 int j = Integer.parseInt(indices[1]);
 
