@@ -106,16 +106,14 @@ public class GUI extends JFrame {
         
         //TODO_Declarar y crear el OyenteBotonConsultar
         botonConsultar = new MiBoton("Consultar");
-        OyenteBotonConsultar oyenteConsulta = new OyenteBotonConsultar();
-        botonConsultar.addActionListener(oyenteConsulta);
+        botonConsultar.addActionListener(new OyenteBotonConsultar());
 
         //TODO_Registrar el oyente al botón
         botonConsultar.setEnabled(false); //inicialmente se encuentra deshabiliado
 
         //TODO_Declarar y crear el OyenteBotonReserva
         botonReservar = new MiBoton("Reservar");
-        OyenteBotonConsultar oyenteReserva = new OyenteBotonConsultar();
-        botonReservar.addActionListener(oyenteReserva);
+        botonReservar.addActionListener(new OyenteBotonReserva());
 
         //TODO_Registrar el oyente al botón
         botonReservar.setEnabled(false); //inicialmente se encuentra deshabiliado
@@ -123,6 +121,7 @@ public class GUI extends JFrame {
         //Boton para eliminar la reserva consultada
         //TODO_Declarar y crear el OyenteBotonEliminarReserva
         botonEliminarReserva = new MiBoton("Eliminar Reserva");
+        botonEliminarReserva.addActionListener(new OyenteBotonEliminarReserva());
         //TODO_Registrar el oyente al botón
         botonEliminarReserva.setVisible(false); //inicialmente se encuentra deshabiliado
 
@@ -130,18 +129,21 @@ public class GUI extends JFrame {
         //TODO_Declarar y crear el OyenteAceptar
         botonAceptar = new MiBoton("Aceptar");
         //TODO_Registrar el oyente al botón
+        botonAceptar.addActionListener(new OyenteAceptar());
         botonAceptar.setVisible(false); //inicialmente se encuentra deshabiliado
 
         //Boton para realizar una nueva reserva
         //TODO_Declarar y crear el OyenteBotonCrearReserva
         botonAceptarReserva = new MiBoton("Reservar");
         //TODO_Registrar el oyente al botón
+        botonAceptarReserva.addActionListener(new OyenteBotonCrearReserva());
         botonAceptarReserva.setVisible(false); //inicialmente se encunetra deshabiliado
         
         //Boton "abortar" la operación de reserva
         //TODO_Declarar y crear el OyenteCancelarReserva
         botonCancelar = new MiBoton("Cancelar");
         //TODO_Registrar el oyente al botón
+        botonCancelar.addActionListener(new OyenteCancelarReserva());
         botonCancelar.setVisible(false); //inicialmente se encunetra deshabiliado
 
         // Agregar el JTextField al panel superior
@@ -302,9 +304,8 @@ public class GUI extends JFrame {
     
     //TODO_implementar completo inicializarBotones
     //metodo que inicializa los botones que representan las butacas
+
     private void inicializarBotones() {
-
-
         // Crear la matriz de botones
         botones = new JButton[15][5];
         for(int i=0 ; i<15 ; i++)
@@ -321,13 +322,13 @@ public class GUI extends JFrame {
                 botones[i][j].setActionCommand(i+"-"+j);
                 
             //establecer su oyente
-                OyenteBotonCelda oyenteBotonCelda = new OyenteBotonCelda();
-                botones[i][j].addActionListener(oyenteBotonCelda);
+                botones[i][j].addActionListener(new OyenteBotonCelda());
 
             //habilitar el boton
 
             //setear el icono
                 botones[i][j].setIcon(new ImageIcon("asiento.png"));
+
            //Agregar el boton al panel de butacas (panelButacas)
                 panelButacas.add(botones[i][j]);
             }
@@ -349,29 +350,34 @@ public class GUI extends JFrame {
 
             //TODO
             // Obtengo el identificador del botón seleccionado
-            int i = 0, j = 0; //Eliminar esta linea luego de completar la implementación.
+
+                String id = e.getActionCommand();
             // Obtengo número de fila del botón (i)
+                String[] indices =id.split("-");
+                int i = Integer.parseInt(indices[0]);
+            //a
             // Obtengo número de columna del botón (j)
+                int j = Integer.parseInt(indices[1]);
 
             // Si hay un botón seleccionado previamente, restablece su icono a "no elegido"
             if (prevI != -1 && prevJ != -1) {
                 botones[prevI][prevJ].setIcon(new ImageIcon("asiento.png"));
-                botones[prevI][prevJ].setEnabled(true);
+                //botones[prevI][prevJ].setEnabled(true);
             }
 
             // Actualiza el icono del botón actualmente seleccionado
-            botones[i][j].setIcon(new ImageIcon("asientoSeleccionado.png"));
+                botones[i][j].setIcon(new ImageIcon("asientoSeleccionado.png"));
 
             // Actualiza la ubicación seleccionada y el label
-            String ubicacionButaca = i + "-" + j;
-            labelUbicacion.setText(ubicacionButaca);
+                String ubicacionButaca = i + "-" + j;
+                labelUbicacion.setText(ubicacionButaca);
 
             /* Guarda el índice del botón seleccionado actualmente como el nuevo "anterior".
             * Esto es porque el usuario puede modificar su elección de asiento múltiples 
             * veces antes de confirmar/abortar su reserva
              */
-            prevI = i;
-            prevJ = j;
+                prevI = i;
+                prevJ = j;
 
         }
     }
@@ -399,7 +405,7 @@ public class GUI extends JFrame {
                 // Actualizar el texto de los labels
                     labelNombre.setText(reserva.obtenerNombre());
                     labelApellido.setText(reserva.obtenerApellido());
-                    InputDni.setText(InputDni.getText());
+                    InputDni.setText(String.valueOf(reserva.obtenerDni()));
                     labelCodTicket.setText(reserva.obtenerCodTicket());
                     labelUbicacion.setText(reserva.obtenerUbicacion());
 
@@ -407,17 +413,22 @@ public class GUI extends JFrame {
                     datosPanel.setVisible(true);
 
                 //Deshabilito los campos para que el usuario no pueda modificarlos
-                    /* labelNombre.
-                    labelApellido.
-                    InputDni.
-                    labelCodTicket.
-                    labelUbicacion. */
+                    labelNombre.setEnabled(false);
+                    labelApellido.setEnabled(false);
+                    InputDni.setEnabled(false);
+                    labelCodTicket.setEnabled(false);
+                    labelUbicacion.setEnabled(false);
 
                 //Visibilizo los botones de Eliminar Reserva y Aceptar
+                    panelIzquierdo.setVisible(true);
+                    botonAceptar.setVisible(true);
+                    botonEliminarReserva.setVisible(true);
             }
+            else
             //sino
                 //muestro mensaje al usuario
-                //limpio el jTextField de dni
+                JOptionPane.showMessageDialog(null, "No se encontró una reserva con el DNI ingresado", 
+                "ERROR", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -427,31 +438,56 @@ public class GUI extends JFrame {
         public void actionPerformed(ActionEvent e){
 
             //Deshabilito los botones Consultar y Reservar
+                botonReservar.setEnabled(false);
+                botonConsultar.setEnabled(false);
 
             //Leer el DNI ingresado
+                int dniIngresado = Integer.parseInt(InputDni.getText());
+
             //Consulto en la lógica si hay vuelos con el DNI ingresado            
+                Reserva reserva = logica.obtenerVuelo().hayReservaConDni(dniIngresado);
+
             //si no hay reserva con el dni ingresado, seteo los datos de la reserva en pantalla.
-                //Habilito los botones de asientos para que el usuario no pueda seleccionarlos
+                if(reserva==null) {
+                //Habilito los botones de asientos para que el usuario no pueda seleccionar los ocupados
+                    habilitarBotones();
                 //Habilito los campos para que el usuario pueda modificarlos
+                    labelNombre.setEnabled(true);
+                    labelApellido.setEnabled(true);
+                    labelUbicacion.setEnabled(false);
                 //Visibilizo los botones de Eliminar Reserva y Aceptar
+                    botonAceptarReserva.setVisible(true);
+                    botonCancelar.setVisible(true);
+                    
                 //Visibilizo el panel con datos de reservas
+                    datosPanel.setVisible(true);
 
                 //El codigo de ticket no debe ser ingresado por el usuario
-                
+                    labelCodTicket.setVisible(false);
+                    etiquetaCodTicket.setVisible(false);    
+
                 //La ubicación se modifica sólo al seleccionar en la grilla de botones
-                
 
                 //Modifico el label del dni (el labelDni coincide con el dni ingresado)
+                    labelDni.setEnabled(false);
+                    
                 /*
-                 * Reinicio las posiciones de el "último" asiento seleccionado por el usuario
+                 * Reinicio las posiciones del "último" asiento seleccionado por el usuario
                  * Esto es porque el usuario puede modificar su elección de butaca más de una vez
                  * antes de aceptar la reserva
                  */
-                
+
+                }
             //sino
+            else
+                {
                 //muestro mensaje al usuario
+                    JOptionPane.showMessageDialog(null, "Ya hay una reserva con el DNI ingresado", 
+                    "ERROR", JOptionPane.ERROR_MESSAGE);
                 //limpio el jTextField de dni
+                    labelDni.setText("");
         }
+    }
     }
 
     //Oyente "enter" en campo de dniInput
@@ -470,16 +506,33 @@ public class GUI extends JFrame {
     //Oyente boton EliminarReserva
     private class OyenteBotonEliminarReserva implements ActionListener{
         public void actionPerformed(ActionEvent e){
-
+             
             //Obtengo el dni de la reserva en pantalla
+            int dniIngresado = Integer.parseInt(InputDni.getText());   
+
             //Obtengo la reserva eliminada
-            //si elimine
-                //Obtengo la posicion del boton para setear el icono del boton a partir de la ubicacion de la reserva
-                //Muestro un mensaje informativo                
-                //Limpio todos los campos de datos 
-                //Oculto el panel de datos de la reserva y los botones (EliminarReserva y Aceptar)
-            //sino
-                //muestro un mensaje
+            //Obtengo la posicion del boton para setear el icono del boton a partir de la ubicacion de la reserva
+            logica.obtenerVuelo().cancelarReservaConDni(dniIngresado);
+
+            //Muestro un mensaje informativo
+            JOptionPane.showMessageDialog(null, "La reserva ha sido cancelada", 
+                "Atención", JOptionPane.PLAIN_MESSAGE);
+
+            //Limpio todos los campos de datos 
+            
+                    labelNombre.setText("");
+                    labelApellido.setText("");
+                    labelCodTicket.setText("");
+                    labelDni.setText("");
+                    labelUbicacion.setText("");
+                    InputDni.setText("");
+
+            //Oculto el panel de datos de la reserva y los botones (EliminarReserva y Aceptar)
+            deshabilitarBotones();
+            datosPanel.setVisible(false);
+            botonAceptar.setVisible(false);
+            botonEliminarReserva.setVisible(false);
+            InputDni.setEnabled(true);
         }
     }
 
@@ -491,11 +544,13 @@ public class GUI extends JFrame {
             y se debe reiniciar la pantalla */
 
             //Oculto el panel de datos de la reserva y los botones correspondientes (EliminarReserva y Aceptar)
-            datosPanel.setVisible(false);
-            botonAceptar.setVisible(false);
-            botonEliminarReserva.setVisible(false);
+                datosPanel.setVisible(false);
+                botonAceptar.setVisible(false);
+                botonEliminarReserva.setVisible(false);
             //Limpio los JTextfield
-            limpiarCamposDatos();
+                limpiarCamposDatos();
+                InputDni.setText("");
+                InputDni.setEnabled(true);
         }
     }
 
@@ -523,6 +578,9 @@ public class GUI extends JFrame {
             botonEliminarReserva.setVisible(false);
             botonCancelar.setVisible(false);
             botonAceptarReserva.setVisible(false);
+
+            InputDni.setText("");
+            InputDni.setEnabled(true);
         }
     }
 
@@ -531,16 +589,54 @@ public class GUI extends JFrame {
     private class OyenteBotonCrearReserva implements ActionListener{
         public void actionPerformed(ActionEvent e){
 
-            //Primero obtengo todos los campos ingresados por el usuario            
-            //Si el usuario ingreso todos los campos y seleccionó el asiento
-                //realizo la reserva
+            //Primero obtengo todos los campos ingresados por el usuario 
+                int dniIngresado = Integer.parseInt(InputDni.getText());          
+                String nombre = labelNombre.getText();
+                String apellido = labelApellido.getText();
+                String ubicacion = labelUbicacion.getText();
+                String codTicket = nombre.charAt(0) +""+ apellido.charAt(0) +""+ labelDni.getText();
+
+                //Si el usuario ingreso todos los campos y seleccionó el asiento
+                if(nombre.length() >0 && apellido.length() >0 && ubicacion.length() >0) {
+                    String[] indices =ubicacion.split("-");
+                    int i = Integer.parseInt(indices[0]);
+                    int j = Integer.parseInt(indices[1]);
+
+                //realizo la reserva    
+                    logica.obtenerVuelo().reservar(i, j, new Reserva(dniIngresado, nombre,
+                    apellido, codTicket, ubicacion));
                 //muestro un mensaje
+                JOptionPane.showMessageDialog(null, "¡Creaste la reserva con éxito! Código del Ticker: " + codTicket, 
+                "Atención", JOptionPane.PLAIN_MESSAGE);
+
                 //Reinicio a la pantalla principal
+                    deshabilitarBotones();
+                    
+                    labelNombre.setEnabled(false);
+                    labelApellido.setEnabled(false);
+                    labelUbicacion.setEnabled(false);
+
                 //limpio los campos de datos y deshabilito los botones de los asientos
-                
+                    deshabilitarBotones();
+                    labelNombre.setText("");
+                    labelApellido.setText("");
+                    labelCodTicket.setText("");
+                    labelDni.setText("");
+                    labelUbicacion.setText("");
+                    InputDni.setText("");
+
+                    datosPanel.setVisible(false);
+                    botonAceptarReserva.setVisible(false);
+                    botonCancelar.setVisible(false);
+
+                }
             //sino le muestro un mensaje de error
-                //muestro un mensaje                     
-        }
+            else
+                JOptionPane.showMessageDialog(null, "Por favor, complete todos los datos de la reserva", 
+                "ERROR", JOptionPane.ERROR_MESSAGE);
+                //muestro un mensaje     
+            
+        }  
     }
 }
 
