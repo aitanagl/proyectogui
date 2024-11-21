@@ -45,7 +45,7 @@ public class GUI extends JFrame {
 
     //constructor
     public GUI(){         
-        super("IPOO Check-in");
+        super("AereoLineas UNS");
         logica = new Logica();
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(new Dimension(600, 700));
@@ -362,7 +362,8 @@ public class GUI extends JFrame {
             // Si hay un botón seleccionado previamente, restablece su icono a "no elegido"
             if (prevI != -1 && prevJ != -1) {
                 botones[prevI][prevJ].setIcon(new ImageIcon("asiento.png"));
-                //botones[prevI][prevJ].setEnabled(true);
+                /* botones[prevI][prevJ].setEnabled(true);
+                fila de mas */
             }
 
             // Actualiza el icono del botón actualmente seleccionado
@@ -455,6 +456,7 @@ public class GUI extends JFrame {
                     labelNombre.setEnabled(true);
                     labelApellido.setEnabled(true);
                     labelUbicacion.setEnabled(false);
+                    InputDni.setEnabled(false);
                 //Visibilizo los botones de Eliminar Reserva y Aceptar
                     botonAceptarReserva.setVisible(true);
                     botonCancelar.setVisible(true);
@@ -519,13 +521,7 @@ public class GUI extends JFrame {
                 "Atención", JOptionPane.PLAIN_MESSAGE);
 
             //Limpio todos los campos de datos 
-            
-                    labelNombre.setText("");
-                    labelApellido.setText("");
-                    labelCodTicket.setText("");
-                    labelDni.setText("");
-                    labelUbicacion.setText("");
-                    InputDni.setText("");
+            limpiarCamposDatos();
 
             //Oculto el panel de datos de la reserva y los botones (EliminarReserva y Aceptar)
             deshabilitarBotones();
@@ -611,6 +607,7 @@ public class GUI extends JFrame {
 
                 //Reinicio a la pantalla principal
                     deshabilitarBotones();
+                    InputDni.setEnabled(true);
                     
                     labelNombre.setEnabled(false);
                     labelApellido.setEnabled(false);
@@ -618,11 +615,7 @@ public class GUI extends JFrame {
 
                 //limpio los campos de datos y deshabilito los botones de los asientos
                     deshabilitarBotones();
-                    labelNombre.setText("");
-                    labelApellido.setText("");
-                    labelCodTicket.setText("");
-                    labelDni.setText("");
-                    labelUbicacion.setText("");
+                    limpiarCamposDatos();
                     InputDni.setText("");
 
                     datosPanel.setVisible(false);
