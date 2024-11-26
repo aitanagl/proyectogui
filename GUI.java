@@ -313,7 +313,7 @@ public class GUI extends JFrame {
                 if (j != 2) {
             // Por cada boton de la matriz:
             //crear el boton
-                botones[i][j] = new JButton(new ImageIcon("asiento.png"));
+                botones[i][j] = new JButton(new ImageIcon(getClass().getResource("asiento.png")));
 
             //modificar el color a blanco para que se vean mejor los iconos
                 botones[i][j].setBackground(new Color(255, 255, 255));
@@ -327,7 +327,7 @@ public class GUI extends JFrame {
             //habilitar el boton
 
             //setear el icono
-                botones[i][j].setIcon(new ImageIcon("asiento.png"));
+                botones[i][j].setIcon(new ImageIcon(getClass().getResource("asiento.png")));
 
            //Agregar el boton al panel de butacas (panelButacas)
                 panelButacas.add(botones[i][j]);
@@ -347,8 +347,6 @@ public class GUI extends JFrame {
     private class OyenteBotonCelda implements ActionListener{
 
         public void actionPerformed(ActionEvent e){
-
-            //TODO
             // Obtengo el identificador del botón seleccionado
 
                 String id = e.getActionCommand();
@@ -361,13 +359,13 @@ public class GUI extends JFrame {
 
             // Si hay un botón seleccionado previamente, restablece su icono a "no elegido"
             if (prevI != -1 && prevJ != -1) {
-                botones[prevI][prevJ].setIcon(new ImageIcon("asiento.png"));
+                botones[prevI][prevJ].setIcon(new ImageIcon(getClass().getResource("asiento.png")));
                 /* botones[prevI][prevJ].setEnabled(true);
                 fila de mas */
             }
 
             // Actualiza el icono del botón actualmente seleccionado
-                botones[i][j].setIcon(new ImageIcon("asientoSeleccionado.png"));
+                botones[i][j].setIcon(new ImageIcon(getClass().getResource("asientoSeleccionado.png")));
 
             // Actualiza la ubicación seleccionada y el label
                 String ubicacionButaca = i + "-" + j;
@@ -425,11 +423,13 @@ public class GUI extends JFrame {
                     botonAceptar.setVisible(true);
                     botonEliminarReserva.setVisible(true);
             }
-            else
+            else {
             //sino
                 //muestro mensaje al usuario
                 JOptionPane.showMessageDialog(null, "No se encontró una reserva con el DNI ingresado", 
                 "ERROR", JOptionPane.ERROR_MESSAGE);
+                InputDni.setText("");
+                }
         }
     }
 
@@ -480,6 +480,7 @@ public class GUI extends JFrame {
                  */
 
                 }
+
             //sino
             else
                 {
@@ -488,27 +489,46 @@ public class GUI extends JFrame {
                     "ERROR", JOptionPane.ERROR_MESSAGE);
                 //limpio el jTextField de dni
                     labelDni.setText("");
+            }
         }
-    }
     }
 
     //Oyente "enter" en campo de dniInput
     private class OyenteTextField implements ActionListener{
         public void actionPerformed(ActionEvent e){
-            //Habilita los botones de Consultar y Reservar
-            botonConsultar.setEnabled(true);
-            botonReservar.setEnabled(true);
+            
 
+            String dni = InputDni.getText();
+            char aux;
+            boolean dniValido = true;
+
+            for(int i=0 ; i<dni.length() && dniValido; i++) {
+                aux = dni.charAt(i);
+                dniValido = (aux<='9' && aux>='0');
+            }
+
+            if (!dniValido) {
+                JOptionPane.showMessageDialog(null, "Error. El DNI ingresado no es válido. Por favor ingrese un DNI válido.", 
+                "Dni inválido", JOptionPane.ERROR_MESSAGE);
+                InputDni.setText("");
+                }
+
+            else {
+            //Habilita los botones de Consultar y Reservar
+                botonConsultar.setEnabled(true);
+                botonReservar.setEnabled(true);
             //Copio el contenido de dniInput en el label de DNI
-            labelDni.setText(InputDni.getText());
+                labelDni.setText(InputDni.getText()); 
+            }
         }
     }
+
 
     //TODO_implementar completo el OyenteBotonEliminarReserva
     //Oyente boton EliminarReserva
     private class OyenteBotonEliminarReserva implements ActionListener{
-        public void actionPerformed(ActionEvent e){
-             
+        public void actionPerformed(ActionEvent e){ 
+
             //Obtengo el dni de la reserva en pantalla
             int dniIngresado = Integer.parseInt(InputDni.getText());   
 
@@ -560,7 +580,7 @@ public class GUI extends JFrame {
 
             //Modifico el icono del ultimo asiento seleccionado
             if(prevI>=0 && prevJ>=0) //Si el usuario llegó a seleccionar el asiento
-                botones[prevI][prevJ].setIcon(new ImageIcon("asiento.png"));
+                botones[prevI][prevJ].setIcon(new ImageIcon(getClass().getResource("asiento.png")));
             
             //Reinicio los atributos
             prevI = -1;
@@ -570,8 +590,6 @@ public class GUI extends JFrame {
 
             //Reinicio la pantalla para nueva consulta/reserva
             datosPanel.setVisible(false);
-            botonAceptar.setVisible(false);
-            botonEliminarReserva.setVisible(false);
             botonCancelar.setVisible(false);
             botonAceptarReserva.setVisible(false);
 
@@ -590,10 +608,11 @@ public class GUI extends JFrame {
                 String nombre = labelNombre.getText();
                 String apellido = labelApellido.getText();
                 String ubicacion = labelUbicacion.getText();
-                String codTicket = nombre.charAt(0) +""+ apellido.charAt(0) +""+ labelDni.getText();
+                
 
                 //Si el usuario ingreso todos los campos y seleccionó el asiento
-                if(nombre.length() >0 && apellido.length() >0 && ubicacion.length() >0) {
+                if(nombre.length()>0 && apellido.length()>0 && ubicacion.length()>0) {
+                    String codTicket = nombre.charAt(0) +""+ apellido.charAt(0) +""+ labelDni.getText();
                     String[] indices =ubicacion.split("-");
                     int i = Integer.parseInt(indices[0]);
                     int j = Integer.parseInt(indices[1]);
@@ -625,7 +644,7 @@ public class GUI extends JFrame {
                 }
             //sino le muestro un mensaje de error
             else
-                JOptionPane.showMessageDialog(null, "Por favor, complete todos los datos de la reserva", 
+                JOptionPane.showMessageDialog(null, "Por favor, complete todos los datos de la reserva.", 
                 "ERROR", JOptionPane.ERROR_MESSAGE);
                 //muestro un mensaje     
             
