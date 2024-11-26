@@ -523,6 +523,7 @@ public class GUI extends JFrame {
         }
     }
 
+
     //TODO_implementar completo el OyenteBotonEliminarReserva
     //Oyente boton EliminarReserva
     private class OyenteBotonEliminarReserva implements ActionListener{
